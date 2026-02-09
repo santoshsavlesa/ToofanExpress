@@ -1,4 +1,4 @@
-const API_KEY = "a46313e24ab6b038935bdff584cc5ad8";
+const API_KEY = process.env.GNEWS_API_KEY;
 const NEWS_CONTAINER = document.getElementById("liveNews");
 
 async function fetchLiveNews() {
