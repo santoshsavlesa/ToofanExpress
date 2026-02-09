@@ -1,5 +1,3 @@
-const API_KEY = process.env.GNEWS_API_KEY;
-
 const newsBox = document.getElementById("categoryNews");
 const title = document.getElementById("categoryTitle");
 
@@ -12,15 +10,16 @@ const queries = {
 
 async function loadCategory(cat) {
   title.textContent = `${cat.charAt(0).toUpperCase() + cat.slice(1)} News`;
-
   newsBox.innerHTML = `<div class="row g-4"></div>`;
   const grid = newsBox.querySelector(".row");
 
   try {
     const res = await fetch(
-      `https://gnews.io/api/v4/search?q=${queries[cat]}&lang=en&country=in&max=9&apikey=${API_KEY}`
+      `https://gnews.io/api/v4/search?q=${queries[cat]}&lang=en&country=in&max=9&apikey=${GNEWS_API_KEY}`
     );
     const data = await res.json();
+
+    grid.innerHTML = "";
 
     data.articles.forEach(article => {
       const col = document.createElement("div");
@@ -28,7 +27,7 @@ async function loadCategory(cat) {
 
       col.innerHTML = `
         <div class="news-card">
-          <img src="${article.image || 'https://via.placeholder.com/400x250'}" alt="news">
+          <img src="${article.image || 'https://via.placeholder.com/400x250'}">
           <div class="news-card-body">
             <a href="${article.url}" target="_blank" class="news-card-title">
               ${article.title}
@@ -36,17 +35,14 @@ async function loadCategory(cat) {
           </div>
         </div>
       `;
-
       grid.appendChild(col);
     });
 
-  } catch (err) {
+  } catch {
     newsBox.innerHTML = "<p>⚠️ Failed to load news</p>";
-    console.error(err);
   }
 }
 
-/* Button Handling */
 document.querySelectorAll(".cat-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
@@ -55,5 +51,4 @@ document.querySelectorAll(".cat-btn").forEach(btn => {
   });
 });
 
-/* Default Load */
 loadCategory("health");

@@ -1,28 +1,27 @@
-const API_KEY = process.env.GNEWS_API_KEY;
+const NEWS_CONTAINER = document.getElementById("liveNews");
 
-const newsContainer = document.querySelector(".news-roll");
-
-async function loadLiveNews() {
+async function fetchLiveNews() {
   try {
     const res = await fetch(
-      `https://gnews.io/api/v4/top-headlines?country=in&lang=en&max=8&apikey=${API_KEY}`
+      `https://gnews.io/api/v4/top-headlines?country=in&lang=en&max=10&apikey=${GNEWS_API_KEY}`
     );
-
     const data = await res.json();
 
-    newsContainer.innerHTML = "";
+    NEWS_CONTAINER.innerHTML = "";
 
     data.articles.forEach(article => {
-      const p = document.createElement("p");
-      p.textContent = "📰 " + article.title;
-      newsContainer.appendChild(p);
+      NEWS_CONTAINER.innerHTML += `
+        <div class="news-item">
+          <img src="${article.image || 'https://via.placeholder.com/90x60'}" class="news-thumb">
+          <a href="${article.url}" target="_blank">${article.title}</a>
+        </div>
+      `;
     });
 
-  } catch (err) {
-    newsContainer.innerHTML = "<p>⚠️ Unable to load live news</p>";
-    console.error(err);
+  } catch {
+    NEWS_CONTAINER.innerHTML = "<p>⚠️ Failed to load live news</p>";
   }
 }
 
-loadLiveNews();
-setInterval(loadLiveNews, 300000); // 5 min refresh
+fetchLiveNews();
+setInterval(fetchLiveNews, 300000);
