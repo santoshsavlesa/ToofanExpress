@@ -1,4 +1,4 @@
-const API_KEY = "948b24eeeea134eb223c523377478480";
+const API_KEY = "a46313e24ab6b038935bdff584cc5ad8";
 
 const newsContainer = document.querySelector(".news-roll");
 
